@@ -2,7 +2,7 @@
 Tags: blocks, gutenberg, helpers, add-ons, gutenberg blocks
 Requires at least: 7.0
 Tested up to: 7.2
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -93,6 +93,10 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Changelog ==
 
+= 1.4.1 =
+* Released 2026-12-13
+* Added icon color to the block's toolbar options, so you can tell a GB icon from another with the toolbar and top toolbar.
+
 = 1.4.0 =
 * Released 2026-11-25
 * New: Added background color, text color, and icon color options so you can change the appearance of GB blocks in the list view.
@@ -128,5 +132,5 @@ You can report security bugs through the Patchstack Vulnerability Disclosure Pro
 
 == Upgrade Notice ==
 
-= 1.4.0 =
-Added background color, text color, and icon color options so you can change the appearance of GB blocks in the list view. Added icon color option to change the color of GB blocks in the "slash command" block inserter. Permissions check for multisite users.
+= 1.4.1 =
+Added icon color to the block's toolbar options, so you can tell a GB icon from another with the toolbar and top toolbar.
