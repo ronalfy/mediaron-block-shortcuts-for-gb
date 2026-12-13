@@ -947,12 +947,12 @@ class Blocks {
 	}
 
 	/**
-	 * Editor CSS for GenerateBlocks inserter tiles and slash-command icons.
+	 * Editor CSS for GenerateBlocks inserter tiles, slash-command icons, and the toolbar icon.
 	 *
 	 * A blank color omits that declaration. Pro blocks use the same icon
 	 * classes as GenerateBlocks, so no extra marker is required.
 	 *
-	 * @param array $colors Saved background, icon, text, and slash-command icon colors.
+	 * @param array $colors Saved background, icon, text, slash-command, and toolbar icon colors.
 	 * @return string CSS, or an empty string when no color is set.
 	 */
 	private function get_block_list_color_css( $colors ) {
@@ -960,11 +960,12 @@ class Blocks {
 			return '';
 		}
 
-		$background = $this->sanitize_block_list_color( $colors['background'] ?? '' );
-		$icon       = $this->sanitize_block_list_color( $colors['icon'] ?? '' );
-		$text       = $this->sanitize_block_list_color( $colors['text'] ?? '' );
-		$slash_icon = $this->sanitize_block_list_color( $colors['slashIcon'] ?? '' );
-		if ( '' === $background && '' === $icon && '' === $text && '' === $slash_icon ) {
+		$background   = $this->sanitize_block_list_color( $colors['background'] ?? '' );
+		$icon         = $this->sanitize_block_list_color( $colors['icon'] ?? '' );
+		$text         = $this->sanitize_block_list_color( $colors['text'] ?? '' );
+		$slash_icon   = $this->sanitize_block_list_color( $colors['slashIcon'] ?? '' );
+		$toolbar_icon = $this->sanitize_block_list_color( $colors['toolbarIcon'] ?? '' );
+		if ( '' === $background && '' === $icon && '' === $text && '' === $slash_icon && '' === $toolbar_icon ) {
 			return '';
 		}
 
@@ -993,6 +994,14 @@ class Blocks {
 		}
 		if ( '' !== $slash_icon ) {
 			$css .= '.components-autocomplete__result.components-button:not(.is-selected):has(' . $icon_in . ') ' . $icon_in . '{color:' . $slash_icon . ';}';
+		}
+		if ( '' !== $toolbar_icon ) {
+			// Core paints this icon with `.components-button svg { fill: currentColor }`,
+			// so the button color is what shows. The switcher dropdown is portaled
+			// outside the toolbar, so this stays on the selected block's button.
+			$button = '.block-editor-block-toolbar :is(.block-editor-block-switcher .components-button,.block-editor-block-toolbar__block-icon-button):has(' . $icon_in . ')';
+			$css   .= $button . ',' . $button . ':hover,' . $button . ':focus,' . $button . '[aria-expanded=true]{color:' . $toolbar_icon . ';}';
+			$css   .= $button . ' svg{color:' . $toolbar_icon . ';fill:' . $toolbar_icon . ';}';
 		}
 
 		return $css;
