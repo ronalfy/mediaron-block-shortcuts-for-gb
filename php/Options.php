@@ -63,10 +63,11 @@ class Options {
 					break;
 				case 'blockListColors':
 					$sanitized_colors = array(
-						'background' => '',
-						'icon'       => '',
-						'text'       => '',
-						'slashIcon'  => '',
+						'background'  => '',
+						'icon'        => '',
+						'text'        => '',
+						'slashIcon'   => '',
+						'toolbarIcon' => '',
 					);
 					if ( is_array( $option ) ) {
 						foreach ( array_keys( $sanitized_colors ) as $color_key ) {
@@ -147,10 +148,11 @@ class Options {
 			'identifyGenerateBlocks'        => false,
 			'generateBlocksSuffix'          => '(GB)',
 			'blockListColors'               => array(
-				'background' => '',
-				'icon'       => '',
-				'text'       => '',
-				'slashIcon'  => '',
+				'background'  => '',
+				'icon'        => '',
+				'text'        => '',
+				'slashIcon'   => '',
+				'toolbarIcon' => '',
 			),
 			'adminMenuBar'                  => array(
 				'enabled'             => true,

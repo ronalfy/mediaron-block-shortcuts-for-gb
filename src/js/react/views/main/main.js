@@ -26,6 +26,7 @@ const DEFAULT_BLOCK_LIST_COLORS = {
 	icon: '',
 	text: '',
 	slashIcon: '',
+	toolbarIcon: '',
 };
 
 /**
@@ -68,7 +69,7 @@ function TextBlockIcon() {
  *
  * @param {Object} props                 Component props.
  * @param {Object} props.blockListColors Current color values.
- * @return {Element} Preview tile and slash icon.
+ * @return {Element} Preview tile, slash icon, and toolbar icon.
  */
 function BlockColorPreview( { blockListColors } ) {
 	const colors = blockListColors || DEFAULT_BLOCK_LIST_COLORS;
@@ -101,6 +102,19 @@ function BlockColorPreview( { blockListColors } ) {
 				</span>
 				<span className="mrshortcuts-gb-color-preview__slash-label">
 					{ __( 'Slash Command', 'mediaron-block-shortcuts-for-gb' ) }
+				</span>
+			</div>
+			<div className="mrshortcuts-gb-color-preview__toolbar">
+				<span className="mrshortcuts-gb-color-preview__toolbar-button">
+					<span
+						className="mrshortcuts-gb-color-preview__icon"
+						style={ { color: colors.toolbarIcon || DEFAULT_PREVIEW_ICON_COLOR } }
+					>
+						<TextBlockIcon />
+					</span>
+				</span>
+				<span className="mrshortcuts-gb-color-preview__slash-label">
+					{ __( 'Toolbar', 'mediaron-block-shortcuts-for-gb' ) }
 				</span>
 			</div>
 		</div>
@@ -240,6 +254,7 @@ const Interface = ( props ) => {
 				icon: data.blockListColors?.icon ?? DEFAULT_BLOCK_LIST_COLORS.icon,
 				text: data.blockListColors?.text ?? DEFAULT_BLOCK_LIST_COLORS.text,
 				slashIcon: data.blockListColors?.slashIcon ?? DEFAULT_BLOCK_LIST_COLORS.slashIcon,
+				toolbarIcon: data.blockListColors?.toolbarIcon ?? DEFAULT_BLOCK_LIST_COLORS.toolbarIcon,
 			},
 			adminMenuBar: data.adminMenuBar || {
 				enabled: true,
@@ -577,7 +592,7 @@ const Interface = ( props ) => {
 							<div className="dlx-admin__row">
 								<p className="description">
 									{ __(
-										'Background, icon, and text colors apply to GenerateBlocks and GenerateBlocks Pro blocks in the inserter. The slash command icon color applies only when you type / in the editor. Save, then open the editor again.',
+										'Background, icon, and text colors apply to GenerateBlocks and GenerateBlocks Pro blocks in the inserter. The slash command icon color applies only when you type / in the editor. The toolbar icon color applies to the selected GenerateBlocks block\'s icon in the block toolbar. Save, then open the editor again.',
 										'mediaron-block-shortcuts-for-gb'
 									) }
 								</p>
@@ -611,6 +626,12 @@ const Interface = ( props ) => {
 											label: __( 'Slash Command Icon Color', 'mediaron-block-shortcuts-for-gb' ),
 											value: blockListColors.slashIcon || undefined,
 											onChange: setBlockListColor( 'slashIcon' ),
+											clearable: true,
+										},
+										{
+											label: __( 'Toolbar Icon Color', 'mediaron-block-shortcuts-for-gb' ),
+											value: blockListColors.toolbarIcon || undefined,
+											onChange: setBlockListColor( 'toolbarIcon' ),
 											clearable: true,
 										},
 									] }
