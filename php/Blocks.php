@@ -996,10 +996,11 @@ class Blocks {
 			$css .= '.components-autocomplete__result.components-button:not(.is-selected):has(' . $icon_in . ') ' . $icon_in . '{color:' . $slash_icon . ';}';
 		}
 		if ( '' !== $toolbar_icon ) {
-			// Core paints this icon with `.components-button svg { fill: currentColor }`,
-			// so the button color is what shows. The switcher dropdown is portaled
-			// outside the toolbar, so this stays on the selected block's button.
-			$button = '.block-editor-block-toolbar :is(.block-editor-block-switcher .components-button,.block-editor-block-toolbar__block-icon-button):has(' . $icon_in . ')';
+			// Core paints these icons with `.components-button svg { fill: currentColor }`,
+			// so the button color is what shows. The parent selector uses the same
+			// icon markup while a child is selected. The switcher dropdown is portaled
+			// outside the toolbar.
+			$button = '.block-editor-block-toolbar :is(.block-editor-block-switcher .components-button,.block-editor-block-toolbar__block-icon-button,.block-editor-block-parent-selector__button):has(' . $icon_in . ')';
 			$css   .= $button . ',' . $button . ':hover,' . $button . ':focus,' . $button . '[aria-expanded=true]{color:' . $toolbar_icon . ';}';
 			$css   .= $button . ' svg{color:' . $toolbar_icon . ';fill:' . $toolbar_icon . ';}';
 		}
